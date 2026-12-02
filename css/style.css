@@ -1,0 +1,370 @@
+
+/* ===== Independent scroll: sidebar vs main content ===== */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+#app {
+  display: flex !important;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  width: 100%;
+}
+
+#app > aside#sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#sidebar-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#app > main {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100%;
+  overflow: hidden !important;
+}
+
+#content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Sidebar scrollbar subtler on dark bg */
+#sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+#sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+#sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* SimpleFIN Custom Styles */
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}
+
+.nav-group.open .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.nav-submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.nav-submenu.open {
+  max-height: 500px;
+  display: block !important;
+}
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  background: #f8fafc;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+
+.data-table tr:hover td {
+  background: #f8fafc;
+}
+
+.data-table .actions {
+  white-space: nowrap;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.badge-debit { background: #dbeafe; color: #1e40af; }
+.badge-kredit { background: #fce7f3; color: #9d174d; }
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+.badge-info { background: #e0f2fe; color: #075985; }
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Card */
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  transition: box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Line items table in forms */
+.line-items {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.line-items table {
+  width: 100%;
+}
+
+.line-items th {
+  background: #f1f5f9;
+  padding: 8px;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.line-items td {
+  padding: 6px 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.line-items input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Responsive sidebar */
+@media (max-width: 1023px) {
+  #sidebar {
+    position: fixed;
+    left: -16rem;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+  }
+  #sidebar.open {
+    left: 0;
+  }
+  #sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 30;
+  }
+  #sidebar-overlay.show {
+    display: block;
+  }
+}
+
+/* Print */
+@media print {
+  #sidebar, header, .no-print { display: none !important; }
+  main { margin: 0 !important; }
+}
+
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .sidebar, #sidebar, header, nav { display: none !important; }
+}
+
+
+/* ========== Login Screen (Aure brand) ========== */
+.login-screen {
+  display: none;
+}
+.login-screen.flex,
+.login-screen[style*="flex"] {
+  /* kept for app.js class toggling */
+}
+.login-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(82, 106, 132, 0.35), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 90%, rgba(63, 84, 107, 0.4), transparent 50%),
+    linear-gradient(160deg, #1e2732 0%, #2b3642 45%, #1a222c 100%);
+}
+.login-bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.45;
+}
+.login-bg-orb-1 {
+  width: 280px;
+  height: 280px;
+  background: #526a84;
+  top: -60px;
+  right: -40px;
+}
+.login-bg-orb-2 {
+  width: 220px;
+  height: 220px;
+  background: #3f546b;
+  bottom: 10%;
+  left: -50px;
+}
+.login-card-header {
+  background: linear-gradient(165deg, #2b3642 0%, #1e2732 100%);
+  position: relative;
+}
+.login-card-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(157, 184, 204, 0.35), transparent);
+}
+.login-logo-wrap {
+  max-width: 240px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.login-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.login-input:focus {
+  box-shadow: 0 0 0 3px rgba(82, 106, 132, 0.2);
+}
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-card {
+  background: linear-gradient(165deg, #2b3642 0%, #1e2732 55%, #1a222c 100%);
+}
+.login-card-body {
+  background: transparent;
+}
+.login-card-header {
+  background: transparent;
+  padding-bottom: 0.5rem !important;
+}
+.login-card-header::after {
+  display: none;
+}
+
+/* login unified dark */
+.login-card {
+  background: linear-gradient(165deg, #2f3b48 0%, #24303c 40%, #1e2732 100%);
+}
+.login-card-header {
+  background: transparent !important;
+}
+.login-card-header::after {
+  display: none !important;
+}
+.login-logo-wrap {
+  max-width: 240px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+.login-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
